@@ -3,7 +3,15 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, ChevronDown, Star, ArrowRight, Search, X } from "lucide-react";
+import {
+  Moon,
+  Sun,
+  ChevronDown,
+  Star,
+  ArrowRight,
+  Search,
+  X,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,7 +56,7 @@ export const Header = () => {
     const fetchGenres = async () => {
       try {
         const res = await fetch(
-          `https://api.themoviedb.org/3/genre/movie/list?api_key=${API_KEY}&language=en`
+          `https://api.themoviedb.org/3/genre/movie/list?api_key=${API_KEY}&language=en`,
         );
         const data = await res.json();
         if (data.genres) {
@@ -62,7 +70,6 @@ export const Header = () => {
     fetchGenres();
   }, []);
 
-
   useEffect(() => {
     if (!searchValue.trim()) {
       setSearchResults([]);
@@ -74,8 +81,8 @@ export const Header = () => {
       try {
         const res = await fetch(
           `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=en-US&query=${encodeURIComponent(
-            searchValue
-          )}&page=1`
+            searchValue,
+          )}&page=1`,
         );
         const data = await res.json();
         if (data.results) {
@@ -183,11 +190,10 @@ export const Header = () => {
   return (
     <header className="w-full border-b border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] sticky top-0 z-50">
       <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between px-4 md:px-16 py-3 relative">
-     
         <div className="flex items-center gap-2 md:w-[180px]">
           <Link href="/">
             <Image
-              src="/image/logo.png"
+              src="/image/logo.png" 
               alt="logo"
               width={92}
               height={20}
@@ -195,7 +201,6 @@ export const Header = () => {
               className="dark:invert"
             />
           </Link>
-
 
           <div className="md:hidden">
             <DropdownMenu>
@@ -232,7 +237,6 @@ export const Header = () => {
           </div>
         </div>
 
-
         <div className="hidden md:flex items-center justify-center gap-3 flex-1 max-w-[500px]">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -268,7 +272,6 @@ export const Header = () => {
             </DropdownMenuContent>
           </DropdownMenu>
 
-    
           <div className="relative w-full" ref={dropdownRef}>
             <form
               onSubmit={handleSearchSubmit}
@@ -301,7 +304,6 @@ export const Header = () => {
             <Search className="w-4 h-4 text-gray-700 dark:text-gray-200" />
           </button>
 
-       
           <button
             type="button"
             aria-label="Toggle theme"
@@ -337,7 +339,6 @@ export const Header = () => {
                   className="border-none outline-none text-sm w-full bg-transparent placeholder:text-gray-400 dark:placeholder:text-gray-500 text-gray-900 dark:text-white"
                 />
               </form>
-
 
               <SearchDropdownResults />
             </div>
