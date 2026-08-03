@@ -193,11 +193,12 @@ export const Header = () => {
         <div className="flex items-center gap-2 md:w-[180px]">
           <Link href="/">
             <Image
-              src="/image/logo.png" 
+              src="/image/logo.png"
               alt="logo"
               width={92}
               height={20}
               priority
+              unoptimized
               className="dark:invert"
             />
           </Link>
