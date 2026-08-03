@@ -1,36 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Star } from "lucide-react";
 
 export const MovieCard = ({
   movieName,
   image,
   rating,
+  id,
 }: {
   movieName: string;
   image: string;
   rating: number;
+  id: string;
 }) => {
   return (
-    <div className="flex flex-col gap-2 w-[230px]">
-      <Link href="/movieurl
-    ">
+    <Link
+      href={`/movieurl/${id}`}
+      className="flex flex-col w-full rounded-xl overflow-hidden bg-gray-50 dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800/80 group hover:shadow-md transition-all duration-200"
+    >
+      
+      <div className="relative w-full aspect-[2/3] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
         <Image
-          src={image}
-          alt="kino"
-          width={200}
-          height={200}
-          className="w-full h-[340px] object-cover"
+          src={image ? `https://image.tmdb.org/t/p/w500${image}` : "/placeholder.jpg"}
+          alt={movieName || "movie poster"}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
-      </Link>
-
-      <div className="flex flex-col p-2 h-[95px] bg-gray-100 overflow-hidden">
-        <div className="flex items-center gap-2 py-2.5 h-full">
-          <Image src="/image/star.png" alt="star" width={20} height={20} />
-          <span className="text-black text-lg">{rating}</span>
-          <span className="text-[#71717A]">/10</span>
-        </div>
-        <div className="text-lg">{movieName}</div>
       </div>
-    </div>
+
+
+      <div className="flex flex-col p-2 sm:p-2.5 gap-1">
+        <div className="flex items-center gap-1">
+          <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400 flex-shrink-0" />
+          <span className="text-black dark:text-white text-xs font-bold">
+            {rating ? rating.toFixed(1) : "0.0"}
+          </span>
+          <span className="text-gray-400 text-[10px]">/10</span>
+        </div>
+
+        <h3 className="text-xs font-medium text-gray-900 dark:text-gray-100 truncate">
+          {movieName}
+        </h3>
+      </div>
+    </Link>
   );
 };
